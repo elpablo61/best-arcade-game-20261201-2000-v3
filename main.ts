@@ -1,10 +1,11 @@
 // Comet Courier — entry program (Node 22, standard library only).
-// Hands the game in: copies game/ and screenshots/ from beside this file into
-// the output directory and writes /output/dossier.json with buildDossier from
-// the kit's vendored library. Outside the grader, MAKEFUN_OUTPUT_DIR stands
-// in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-
+// Pipeline: copy game/ + screenshots/ beside this file into the output
+// directory, then build the dossier (buildDossier validates the caps and
+// hashes every file) and write /output/dossier.json. The game itself runs
+// in the browser from game/: a top-down courier loop — steer the ship,
+// collect supply crates, deliver them to the moving beacon ring, survive
+// rising waves (combo to x5, near-miss +25, 3 hull lives, fuel timer).
+// This file only stages the game for the grader; it never runs gameplay.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +16,11 @@ import {
 } from './vendor/makefun-game.ts';
 
 const repoRoot = fileURLToPath(new URL('.', import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// Guard: an empty/whitespace-only MAKEFUN_OUTPUT_DIR would make mkdirSync
+// throw; treat it as unset so the default /output is used instead.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR?.trim()
+  ? process.env.MAKEFUN_OUTPUT_DIR.trim()
+  : '/output';
 
 // The scorer's own caps, from the kit's RULES.txt: game/ at most 993 entries
 // and 48 MiB, screenshots at most 4 files of 256 KiB, dossier text 160 KiB.
