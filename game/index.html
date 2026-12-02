@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Comet Courier — Arcade Game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05070f;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  #wrap {
+    text-align: center;
+  }
+  canvas {
+    display: block;
+    width: 960px;
+    height: 600px;
+    max-width: 96vw;
+    max-height: 92vh;
+    border: 2px solid #2a3352;
+    border-radius: 8px;
+    background: #070b1e;
+  }
+  #help {
+    color: #9aa5c1;
+    font-size: 13px;
+    margin: 10px 0 0;
+  }
+  #help b { color: #f4f1de; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="600"></canvas>
+  <p id="help"><b>Arrows / WASD</b> thrust &nbsp;•&nbsp; <b>Mouse</b> hold to steer &amp; thrust &nbsp;•&nbsp; <b>P</b> pause &nbsp;•&nbsp; <b>R</b> restart &nbsp;•&nbsp; <b>Enter</b> start</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
